@@ -1,1 +1,1 @@
-Welcome to the Grafex wiki!
+## Welcome to the Grafex wiki!
