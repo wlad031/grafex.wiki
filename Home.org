@@ -13,9 +13,13 @@ As you can see, there are two main intentions here: "graph" and "emacs". Let's d
 
 Emacs is an example of /good/ software design (of course, in my opinion). There is an idea of "major *modes*". Roughly speaking, a major mode in Emacs describes the way, how the file should look in the editor and what manipulations you can do with the content of that file.
 
-| Just a quick example. =text-mode= is one of the simplest major modes in Emacs. You can type characters, delete them, the text will look like just a plain colorless text (remember Windows's Notepad?). On other hand, there is =org-mode=. If this major mode is chosen, it will apply Org syntax highlighting for the text and will add a ton of functions specific for the Org format (for example, move whole heading sub-tree, or collapse-expand particular sub-tree, or reformat tables, and so on). | [[https://i.ibb.co/3k9fgkS/emacs-modes.gif]] |
+Just a quick example. =text-mode= is one of the simplest major modes in Emacs. You can type characters, delete them, the text will look like just a plain colorless text (remember Windows's Notepad?). On other hand, there is =org-mode=. If this major mode is chosen, it will apply Org syntax highlighting for the text and will add a ton of functions specific for the Org format (for example, move whole heading sub-tree, or collapse-expand particular sub-tree, or reformat tables, and so on). 
+
+[[https://i.ibb.co/3k9fgkS/emacs-modes.gif]]
 
 The same file could be open using different modes, giving you the power of choosing what suits better for your needs.
+
+[[https://github.com/wlad031/grafex/wiki/Modes-architecture][More information about modes in Grafex]]
 
 ** Graph
 
