@@ -1,0 +1,35 @@
+#+AUTHOR: Vladislav Gerasimov
+#+EMAIL: gerasimovvs@yahoo.com
+
+* TODO What is "Mode" in Grafex
+
+The idea of "mode" is quite simple - just to have all the code related to some functionality in one place, including (de)serialization stuff, formatting the output and so on. In such case each mode can be independent thing which could be developed, tested and deployed separately from other modes.
+
+But if we want to be able to process different kinds of requests (for example, =account-mode=, for managing "accounts" of the system, it should be able to create/update/delete/get accounts), then Mode should accept some abstract data type. Let's call it for now =ModeRequest=. In opposite, of course, there is a =ModeResponse=.
+
+So, now we can define Mode as just a function:
+#+begin_src scala
+type Mode = ModeRequest => ModeResponse
+#+end_src
+
+Not much for now, right? Let's make it a bit more complex.
+
+First, not every call to the mode will be successful, for example, requested node might be not found. For handling errors, we can use a wonderful monad called =Either=. And our mode signature will be:
+#+begin_src scala
+type Mode = ModeRequest => Either[ModeError, ModeResponse]
+#+end_src
+
+The second important thing is that each mode in it's core will go to some data source (database, file, API), what make it inpure function. We can pretend to be more functional then, and wrap entire response into some effect type.
+#+begin_src scala
+type Mode[F[_]] = ModeRequest => F[Either[ModeError, ModeResponse]]
+#+end_src
+
+We can make handling from the mode a bit easier if we would use =cats=' =EitherT[F, A, B]=
+monad transformer.
+#+begin_src scala
+type Mode[F[_]] = ModeRequest => EitherT[F, ModeError, ModeResponse]
+#+end_src
+
+Now it looks a bit more complicated, but it's still just a function.
+
+Let's talk about =ModeRequest=, =ModeResponse= and =ModeError= more closely. Need to process different kinds of data enforce us to use something really abstract, for example JSON.
